@@ -1,0 +1,28 @@
+{
+  "name": "cloudfront-ai-crawler-tracker",
+  "version": "1.0.0",
+  "description": "Open-source Lambda@Edge function that detects and tracks AI crawler and LLM bot traffic on AWS CloudFront",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deploy": "npm run build && sam build && sam deploy"
+  },
+  "keywords": ["aws", "cloudfront", "lambda-edge", "ai-crawler", "llm", "bot-detection", "gptbot", "claudebot", "perplexity", "ai-seo", "crawler-tracker", "cairrot"],
+  "author": "Cairrot, Inc (https://cairrot.com)",
+  "homepage": "https://github.com/Cairrot-Inc/cloudfront-ai-crawler-tracker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Cairrot-Inc/cloudfront-ai-crawler-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cairrot-Inc/cloudfront-ai-crawler-tracker/issues"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.aws-sam/
+.env
+.env.*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keys
+*.pem
+*.key
+
+# Editors
+*.swp
+*.swo
+.idea/
+.vscode/

@@ -1,0 +1,53 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Lambda@Edge function that detects AI crawler traffic on CloudFront
+  and reports to the Cairrot API.
+
+Globals:
+  Function:
+    Timeout: 5
+
+Resources:
+  CrawlerTrackerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: cloudfront-ai-crawler-tracker
+      Runtime: nodejs20.x
+      Handler: index.handler
+      CodeUri: dist/
+      MemorySize: 128
+      Timeout: 5
+      Role: !GetAtt EdgeLambdaRole.Arn
+      AutoPublishAlias: live
+
+  EdgeLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: cloudfront-ai-crawler-tracker-role
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+                - edgelambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+Outputs:
+  FunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt CrawlerTrackerFunction.Arn
+
+  FunctionVersion:
+    Description: >
+      Lambda version ARN — attach this to your CloudFront distribution
+      viewer-request behavior
+    Value: !Ref CrawlerTrackerFunction.Version
+
+  RoleArn:
+    Description: IAM role ARN for the Lambda@Edge function
+    Value: !GetAtt EdgeLambdaRole.Arn
